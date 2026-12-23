@@ -26,7 +26,6 @@ package com.github.roroche.eorules;
 import com.tngtech.archunit.lang.ArchRule;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import org.cactoos.list.ListOf;
 
 /**
@@ -63,7 +62,7 @@ public abstract class ProfileEnvelope implements RuleProfile {
         return new CustomProfile(
             this.profile.stream()
                 .filter((final ArchRule rule) -> !id.matches(rule))
-                .collect(Collectors.toList())
+                .toList()
         );
     }
 }

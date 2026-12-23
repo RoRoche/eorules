@@ -25,7 +25,6 @@ package com.github.roroche.eorules;
 
 import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.library.freeze.FreezingArchRule;
-import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 /**
@@ -45,7 +44,7 @@ public final class BaselinedProfile extends ProfileEnvelope {
             StreamSupport.stream(origin.rules().spliterator(), false)
                 .map(FreezingArchRule::freeze)
                 .map(ArchRule.class::cast)
-                .collect(Collectors.toList())
+                .toList()
         );
     }
 }

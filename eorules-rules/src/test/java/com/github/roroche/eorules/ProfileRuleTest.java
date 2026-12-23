@@ -51,11 +51,12 @@ final class ProfileRuleTest {
 
     @Test
     void rejectsEmptyProfiles() {
+        final RuleProfile empty = new CustomProfile();
         MatcherAssert.assertThat(
             "ProfileRule must reject an empty profile",
             Assertions.assertThrows(
                 IllegalArgumentException.class,
-                () -> new ProfileRule(new CustomProfile())
+                () -> new ProfileRule(empty)
             ).getMessage(),
             new IsEqual<>("Profile must contain at least one rule")
         );
