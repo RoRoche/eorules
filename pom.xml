@@ -410,7 +410,7 @@
         <configuration>
           <autoPublish>true</autoPublish>
           <publishingServerId>central</publishingServerId>
-          <waitUntil>published</waitUntil>
+          <waitUntil>uploaded</waitUntil>
         </configuration>
       </plugin>
     </plugins>
