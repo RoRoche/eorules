@@ -44,6 +44,8 @@ public final class PublicMethodsDeclaredInInterfacesRule extends ArchRuleEnvelop
                 .areNotInterfaces()
                 .should(new HaveOnlyPublicMethodsDeclaredInInterfaces()).because(
                     "https://www.yegor256.com/2014/11/20/seven-virtues-of-good-object.html#2-he-works-by-contracts"
+                ).as(
+                    RuleId.PUBLIC_CONTRACTS.description()
                 )
         );
     }

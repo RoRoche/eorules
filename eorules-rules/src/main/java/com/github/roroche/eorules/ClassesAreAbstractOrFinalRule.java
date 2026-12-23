@@ -45,6 +45,8 @@ public final class ClassesAreAbstractOrFinalRule extends ArchRuleEnvelope {
                 .areNotEnums()
                 .should(new BeAbstractOrFinal()).because(
                     "https://www.yegor256.com/2014/11/20/seven-virtues-of-good-object.html#7-his-class-is-either-final-or-abstract"
+                ).as(
+                    RuleId.CLASS_FINALITY.description()
                 )
         );
     }

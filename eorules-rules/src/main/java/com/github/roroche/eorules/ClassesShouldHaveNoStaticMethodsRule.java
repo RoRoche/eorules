@@ -41,6 +41,7 @@ public final class ClassesShouldHaveNoStaticMethodsRule extends ArchRuleEnvelope
             ArchRuleDefinition.classes()
                 .should(new HaveNoStaticMethods())
                 .because("https://www.yegor256.com/2017/02/07/private-method-is-new-class.html")
+                .as(RuleId.NO_STATIC_METHODS.description())
         );
     }
 }

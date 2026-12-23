@@ -41,6 +41,7 @@ public final class ClassesShouldNotHaveGettersOrSettersRule extends ArchRuleEnve
             ArchRuleDefinition.classes()
                 .should(new NotHaveGettersOrSetters())
                 .because("https://www.yegor256.com/2014/09/16/getters-and-setters-are-evil.html")
+                .as(RuleId.NO_ACCESSORS.description())
         );
     }
 }

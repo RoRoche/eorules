@@ -41,6 +41,8 @@ public final class FieldsShouldBeFinalRule extends ArchRuleEnvelope {
             ArchRuleDefinition.fields()
                 .should(new BeFinal()).because(
                     "https://www.yegor256.com/2014/11/20/seven-virtues-of-good-object.html#4-he-is-immutable"
+                ).as(
+                    RuleId.FIELDS_FINAL.description()
                 )
         );
     }
