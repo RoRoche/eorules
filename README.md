@@ -295,41 +295,6 @@ The keys are also exposed as constants on `SuppressEoRule`, for example
 `@ExcludeFromArchUnit` remains available for backward compatibility, but prefer `@SuppressEoRule`.
 One local exception should not disable every eorules check for a class.
 
-## 🏭 Production-ready contribution style
-
-When extending this repository (new rule, predicate, or condition), keep the test and collection
-style aligned with Elegant Objects:
-
-- Write tests with one assertion per test method (single-statement unit tests).
-- Build collections with Cactoos types such as `new ListOf<>(...)`, not `List.of(...)`.
-- Keep `youshallnotpass` checks green and preserve 100 percent coverage plus 100 percent mutation score.
-
-Example test style (single assertion):
-
-```java
-@Test
-void reportsPrivateMethodViolation() {
-    MatcherAssert.assertThat(
-        "Private-method rule should report a private method",
-        new ClassesShouldNotHavePrivateMethodsRule().evaluate(
-            new ClassFileImporter().importClasses(PrivateMethodSample.class)
-        ),
-        new HasViolationCount(1)
-    );
-}
-```
-
-Example collection style with Cactoos:
-
-```java
-import org.cactoos.list.ListOf;
-
-final List<String> keys = new ListOf<>(
-    SuppressEoRule.NO_PRIVATES,
-    SuppressEoRule.NO_ACCESSORS
-);
-```
-
 ## 🤝 Contributing
 
 Contributions are welcome!
