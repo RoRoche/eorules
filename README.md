@@ -120,6 +120,101 @@ class ArchitectureTest {
 }
 ```
 
+## 🧭 Rule profiles
+
+`eorules` now provides predefined profiles so a team can start from one ArchUnit rule object.
+
+### Strict profile
+
+```java
+import com.github.roroche.eorules.ProfileRule;
+import com.github.roroche.eorules.StrictProfile;
+import com.tngtech.archunit.junit.AnalyzeClasses;
+import com.tngtech.archunit.junit.ArchTest;
+import com.tngtech.archunit.lang.ArchRule;
+
+@AnalyzeClasses(packages = "com.example")
+class ArchitectureTest {
+
+    @ArchTest
+    static final ArchRule elegantObjects =
+        new ProfileRule(new StrictProfile());
+}
+```
+
+### Recommended profile
+
+```java
+import com.github.roroche.eorules.ProfileRule;
+import com.github.roroche.eorules.RecommendedProfile;
+import com.tngtech.archunit.junit.AnalyzeClasses;
+import com.tngtech.archunit.junit.ArchTest;
+import com.tngtech.archunit.lang.ArchRule;
+
+@AnalyzeClasses(packages = "com.example")
+class ArchitectureTest {
+
+    @ArchTest
+    static final ArchRule elegantObjects =
+        new ProfileRule(new RecommendedProfile());
+}
+```
+
+### Immutable customization
+
+```java
+import com.github.roroche.eorules.ClassesShouldNotHavePrivateMethodsRule;
+import com.github.roroche.eorules.ProfileEnvelope;
+import com.github.roroche.eorules.RecommendedProfile;
+import com.github.roroche.eorules.RuleId;
+import com.github.roroche.eorules.StrictProfile;
+
+final ProfileEnvelope enriched = new RecommendedProfile()
+    .with(new ClassesShouldNotHavePrivateMethodsRule());
+
+final ProfileEnvelope softened = new StrictProfile()
+    .without(RuleId.NO_PRIVATES);
+```
+
+### Baseline for legacy projects
+
+Wrap a profile in `BaselinedProfile` to accept historical violations while blocking new ones.
+
+```java
+import com.github.roroche.eorules.BaselinedProfile;
+import com.github.roroche.eorules.ProfileRule;
+import com.github.roroche.eorules.StrictProfile;
+import com.tngtech.archunit.junit.AnalyzeClasses;
+import com.tngtech.archunit.junit.ArchTest;
+import com.tngtech.archunit.lang.ArchRule;
+
+@AnalyzeClasses(packages = "com.example")
+class ArchitectureTest {
+
+    @ArchTest
+    static final ArchRule elegantObjects =
+        new ProfileRule(new BaselinedProfile(new StrictProfile()));
+}
+```
+
+Initialize the freeze store once:
+
+```bash
+mvn test -Darchunit.freeze.store.default.allowStoreCreation=true
+```
+
+Recommended `src/test/resources/archunit.properties`:
+
+```properties
+freeze.store.default.path=architecture-baseline
+freeze.store.default.allowStoreCreation=false
+freeze.store.default.allowStoreUpdate=true
+freeze.refreeze=false
+```
+
+`RuleId` values (`EO001` ... `EO007`) stay stable, and each rule description includes one.
+That keeps baseline storage consistent across profile composition and long-lived refactors.
+
 ## 🧩 Modules
 
 The Maven reactor contains:
@@ -199,6 +294,41 @@ The keys are also exposed as constants on `SuppressEoRule`, for example
 
 `@ExcludeFromArchUnit` remains available for backward compatibility, but prefer `@SuppressEoRule`.
 One local exception should not disable every eorules check for a class.
+
+## 🏭 Production-ready contribution style
+
+When extending this repository (new rule, predicate, or condition), keep the test and collection
+style aligned with Elegant Objects:
+
+- Write tests with one assertion per test method (single-statement unit tests).
+- Build collections with Cactoos types such as `new ListOf<>(...)`, not `List.of(...)`.
+- Keep `youshallnotpass` checks green and preserve 100 percent coverage plus 100 percent mutation score.
+
+Example test style (single assertion):
+
+```java
+@Test
+void reportsPrivateMethodViolation() {
+    MatcherAssert.assertThat(
+        "Private-method rule should report a private method",
+        new ClassesShouldNotHavePrivateMethodsRule().evaluate(
+            new ClassFileImporter().importClasses(PrivateMethodSample.class)
+        ),
+        new HasViolationCount(1)
+    );
+}
+```
+
+Example collection style with Cactoos:
+
+```java
+import org.cactoos.list.ListOf;
+
+final List<String> keys = new ListOf<>(
+    SuppressEoRule.NO_PRIVATES,
+    SuppressEoRule.NO_ACCESSORS
+);
+```
 
 ## 🤝 Contributing
 
