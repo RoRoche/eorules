@@ -49,6 +49,7 @@ final class CompositeProfileRule implements Scalar<ArchRule> {
         this.profile = profile;
     }
 
+    @SuppressWarnings("allfinal")
     @Override
     public ArchRule value() {
         final Iterator<ArchRule> rules = this.profile.rules().iterator();

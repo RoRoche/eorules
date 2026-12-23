@@ -30,7 +30,7 @@ import com.tngtech.archunit.lang.ArchRule;
  *
  * @since 0.0.3
  */
-@SuppressWarnings({"allpublic", "allfinal"})
+@SuppressWarnings({"allpublic", "allfinal", "staticfree"})
 public final class RuleId {
 
     /**

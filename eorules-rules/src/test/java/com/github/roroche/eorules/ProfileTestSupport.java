@@ -33,7 +33,7 @@ import java.util.stream.StreamSupport;
  *
  * @since 0.0.3
  */
-@SuppressWarnings({"allpublic", "allfinal"})
+@SuppressWarnings({"allpublic", "allfinal", "staticfree"})
 final class ProfileTestSupport {
 
     /**
