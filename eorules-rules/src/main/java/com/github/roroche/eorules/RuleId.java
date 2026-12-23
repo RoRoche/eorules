@@ -28,7 +28,7 @@ import com.tngtech.archunit.lang.ArchRule;
 /**
  * Stable identifiers for eorules checks.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 @SuppressWarnings({"allpublic", "allfinal"})
 public final class RuleId {

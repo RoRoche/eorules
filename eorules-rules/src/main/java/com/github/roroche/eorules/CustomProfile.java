@@ -29,7 +29,7 @@ import org.cactoos.list.ListOf;
 /**
  * User-defined immutable profile.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 public final class CustomProfile extends ProfileEnvelope {
 

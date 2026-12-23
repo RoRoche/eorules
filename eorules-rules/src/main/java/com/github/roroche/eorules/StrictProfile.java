@@ -28,7 +28,7 @@ import org.cactoos.list.ListOf;
 /**
  * Full profile with every currently supported eorules rule.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 public final class StrictProfile extends ProfileEnvelope {
 

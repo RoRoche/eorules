@@ -30,7 +30,7 @@ import java.util.stream.StreamSupport;
 /**
  * Decorates each rule in a profile with ArchUnit freezing support.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 public final class BaselinedProfile extends ProfileEnvelope {
 

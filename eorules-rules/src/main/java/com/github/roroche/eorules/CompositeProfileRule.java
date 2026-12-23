@@ -31,7 +31,7 @@ import org.cactoos.Scalar;
 /**
  * Builds one composite ArchUnit rule from a profile.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 final class CompositeProfileRule implements Scalar<ArchRule> {
 

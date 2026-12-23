@@ -31,7 +31,7 @@ import org.cactoos.list.ListOf;
 /**
  * Base immutable implementation for rule profiles.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 @SuppressWarnings("allfinal")
 public abstract class ProfileEnvelope implements RuleProfile {

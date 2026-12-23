@@ -28,7 +28,7 @@ import org.cactoos.list.ListOf;
 /**
  * Entry-level profile for incremental Elegant Objects adoption.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 public final class RecommendedProfile extends ProfileEnvelope {
 

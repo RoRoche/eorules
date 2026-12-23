@@ -30,7 +30,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Tests for stable {@link RuleId} descriptions.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 @SuppressWarnings({"allpublic", "JTCOP.RuleAssertionMessage"})
 final class RuleIdTest {

@@ -28,7 +28,7 @@ import com.tngtech.archunit.lang.ArchRule;
 /**
  * A collection of architecture rules.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 public interface RuleProfile {
 

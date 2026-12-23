@@ -31,7 +31,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Tests for {@link StrictProfile}.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 @SuppressWarnings({"allpublic", "JTCOP.RuleAssertionMessage"})
 final class StrictProfileTest {

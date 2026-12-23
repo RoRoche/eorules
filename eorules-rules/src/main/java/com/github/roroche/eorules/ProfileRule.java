@@ -26,7 +26,7 @@ package com.github.roroche.eorules;
 /**
  * Adapts a {@link RuleProfile} into one ArchUnit rule.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 public final class ProfileRule extends ArchRuleEnvelope {
 

@@ -31,7 +31,7 @@ import java.util.stream.StreamSupport;
 /**
  * Shared helpers for profile tests.
  *
- * @since 0.0.4
+ * @since 0.0.3
  */
 @SuppressWarnings({"allpublic", "allfinal"})
 final class ProfileTestSupport {
