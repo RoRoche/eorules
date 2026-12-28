@@ -42,6 +42,14 @@ run = "mvn clean"
 description = "Run Java mutation testing"
 run = "mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage"
 
+[tasks."lint:staged"]
+description = "Check the branch and staged changes"
+run = ["mise run lint:branch", "node scripts/lint-staged.mjs"]
+
+[tasks."test:staged"]
+description = "Test pre-commit routing and Git index isolation"
+run = "node --test scripts/lint-staged.test.mjs"
+
 [tasks."lint:java"]
 description = "Check Java formatting, licenses, NullAway and code quality"
 run = ["mvn sortpom:verify", "mvn license:check", "mvn qulice:check", "mvn jtcop:check", "mvn -B -ntp compile spotbugs:check"]

@@ -58,6 +58,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test staged check routing
+        run: mise run test:staged
+
       - name: Lint branch name
         run: mise run lint:branch
 

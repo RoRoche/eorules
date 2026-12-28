@@ -1,1 +1,1 @@
-mise run lint
+mise run lint:staged

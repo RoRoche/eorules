@@ -134,6 +134,20 @@ and also watches `pom.xml`. `watch-mutation` runs mutation testing.
 `watchexec` restarts the command after another relevant change.
 These commands also work on Windows without Make or WSL2.
 
+### Pre-commit checks
+
+Run `mise run lint:staged` to reproduce the hook. It checks the branch name and uses
+`lint-staged` to hide local edits and untracked files during checks.
+Markdown and YAML checks target staged files. Changes to lint rules trigger a full scan for that tool.
+Makefile, npm and mise changes trigger their own checks.
+
+Java changes trigger license checks, test compilation (including JTCOP) and Qulice.
+Production code and Maven POM changes also trigger SpotBugs. POM changes trigger SortPom verification.
+The hook runs YouShallNotPass offline.
+Maven selects the changed module and its prerequisites. Root POM changes trigger the full reactor.
+
+Run `mise run test:staged` to test the hook and `mise run lint` for all checks.
+
 ## Branch Naming Convention
 
 To keep the repository clean, readable, and easy to maintain, all branches **must follow a strict naming convention**.

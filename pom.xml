@@ -62,6 +62,7 @@
     <errorprone.version>2.52.0</errorprone.version>
     <nullaway.version>0.14.4</nullaway.version>
     <sortpom.version>4.0.0</sortpom.version>
+    <youshallnotpass.offline>false</youshallnotpass.offline>
     <youshallnotpass.version>0.6.0</youshallnotpass.version>
   </properties>
   <dependencyManagement>
@@ -215,7 +216,7 @@
               <skipComparisons>false</skipComparisons>
               <threshold>0</threshold>
             </nullfree>
-            <offline>false</offline>
+            <offline>${youshallnotpass.offline}</offline>
             <setterfree>
               <disabled>false</disabled>
               <threshold>0</threshold>
